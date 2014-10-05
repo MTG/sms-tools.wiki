@@ -56,6 +56,9 @@ For example, I changed `v7.0A` to `v7.1`.
 Your SDK is newer than based one, so execute `set VS90COMNTOOLS=%VSXXXCOMNTOOLS%` before(`XXX` is your version).  
 For example, I execute `set VS90COMNTOOLS=%VS100COMNTOOLS%`.
 
+And remove `libraries=['m'], ` from `compileModule.py`. This option is for gcc, so we don't need it.
+
+Then, run compile.
 `python compileModule.py build_ext --inplace` (at How to use).
 
 I think you will success to compile.
