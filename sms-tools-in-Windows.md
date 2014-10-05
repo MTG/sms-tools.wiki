@@ -7,18 +7,17 @@ I recommend you to install miniconda. Because you can install mathematic librari
 ## Prepare Visual C++ compiler
 You have to prepare it to compile `utilFunctions_C`.
 
-* Install Windows SDK
+#### Install Windows SDK  
 Set up it conforming with your Windows version.
 Some Windows SDK cause error. Please avoid it by [this way](http://support2.microsoft.com/kb/2717426).
+Installing Visual Studio is also ok, but I think you don't want to do it (Because it is very heavy).
 
-Installing Visual Studio is ok also, but I think you don't want to it (Visual Studio is very heavy).
-
-* Set registry value (Visual Studio home directory)  
+#### Set registry value (Visual Studio home directory)  
 (If you installed Visual Studio, I think you can skip this step).
 
 The registory value of Visual Studio home is reffered by `vcvars32.bat` or `vcvars64.bat` in `C:\Program Files\Microsoft Visual Studio 10.0\VC\bin`(the folder name depends on your environment).
 
-You have to set registry value as your bat file script. 
+You have to set registry value as your bat file script.  
 For example, In my environment(x86), the script of `vcvars32.bat` is like below(at line 77).
 
 ```
@@ -35,11 +34,11 @@ For example, In my environment(x86), the script of `vcvars32.bat` is like below(
 
 So I created `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\VisualStudio\SxS\VS7` and add string `10.0` its value is `C:\Program Files\Microsoft Visual Studio 10.0`.
 
-* Modify `VCVarsQueryRegistry.bat`  
+#### Modify `VCVarsQueryRegistry.bat`  
 `VCVarsQueryRegistry.bat` is in `(Visual Studio Home)\Common7\Tools`.
-This script gets Microsoft SDKs installed directory. It is set at `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\xx`. `xx` is SDK version number that you installed (I was `v7.1`).
+This script needs Microsoft SDKs installed directory. It is set at `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\xx`. `xx` is SDK version number that you installed (I was `v7.1`).
 
-You have to modify `VCVarsQueryRegistry.bat` as your installed version.
+You have to modify `VCVarsQueryRegistry.bat` as your installed version.  
 For example, I changed `v7.0A` to `v7.1`.
 
 ```
@@ -53,13 +52,17 @@ For example, I changed `v7.0A` to `v7.1`.
 @exit /B 0
 ```
 
+## Run compile script
+Your SDK is newer than based one, so execute `set VS90COMNTOOLS=%VSXXXCOMNTOOLS%` before(`XXX` is your version).  
+For example, I execute `set VS90COMNTOOLS=%VS100COMNTOOLS%`.
+
+`python compileModule.py build_ext --inplace` (at How to use).
+
+I think you will success to compile.
+
 ## Install pygame
 pygame offers its Windows installer. So use it to install.
 [pygame](http://www.pygame.org/download.shtml)
-
-## Run compile script
-execute `python compileModule.py build_ext --inplace` (at How to use).
-I think you will success to compile.
 
 ## Create environment for sms-tools
 Use conda command to create environment.
@@ -68,7 +71,7 @@ Use conda command to create environment.
 conda create -n sms-tools-env ipython numpy matplotlib scipy cython
 ```
 
-## Move pygame package
+## Move pygame package to sms-tools-env
 `pygame` can not install from `conda`. so you have to copy it by manually.
 
 * copy `Miniconda\include\pygame` to `Miniconda\envs\sms-tools-env\include\pygame`
