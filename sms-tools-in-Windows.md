@@ -1,5 +1,5 @@
 ## Python setup
-I recommend you to install it from miniconda. Because you can install mathematic libraries more easily.
+I recommend you to install miniconda. Because you can install mathematic libraries more easily.
 [Miniconda](http://conda.pydata.org/miniconda.html)
 
 (You have to choose python2.7).
