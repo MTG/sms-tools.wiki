@@ -63,23 +63,25 @@ Then, run compile.
 
 I think you will success to compile.
 
-## Install pygame
-pygame offers its Windows installer. So use it to install.
-[pygame](http://www.pygame.org/download.shtml)
-
 ## Create environment for sms-tools
 Use conda command to create environment.
 
 ```
-conda create -n sms-tools-env ipython numpy matplotlib scipy cython
+conda create -n sms-tools-env ipython numpy matplotlib scipy cython pip
 ```
 
-## Move pygame package to sms-tools-env
-`pygame` can not install from `conda`. so you have to copy it by manually.
+## Install pygame
+`pygame` can not install from `conda`. so you have to install it by `pip`.
+You can download `whl` file from below site.  
 
-* copy `Miniconda\include\pygame` to `Miniconda\envs\sms-tools-env\include\pygame`
-* copy `Miniconda\Lib\site-packages\pygame` to `Miniconda\envs\sms-tools-env\Lib\site-packages\pygame`
-* copy `Miniconda\Lib\site-packages\pygame\pygame-1.9.2a0-py2.7.egg-info` to `Miniconda\envs\sms-tools-env\Lib\site-packages\pygame\pygame-1.9.2a0-py2.7.egg-info`
+[Unofficial Windows Binaries for Python Extension Packages](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
+
+Activate your environment and install the `whl` file.
+
+```
+activate sms-tools-env
+pip install pygame‑xxxx.whl
+```
 
 ## Activate and run script
 The setup is end! You can run script.
@@ -87,5 +89,5 @@ The setup is end! You can run script.
 ```
 cd software/models_interface
 activate sms-tools-env
-python python models_GUI.py
+python models_GUI.py
 ```
