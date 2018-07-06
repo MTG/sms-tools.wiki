@@ -3,7 +3,21 @@ I recommend you to install miniconda. Because you can install mathematic librari
 [Miniconda](http://conda.pydata.org/miniconda.html)
 
 (You have to choose python2.7).
-
+## Option 1: Using Mingwpy (Easy)
+You need some C++ compiler to build C code inside software/models/utilFunctions_C. 
+We are going to use gcc that comes with mingwpy (only supports Python 2.7)
+### Step 1: Install using pip
+```
+pip install -i https://pypi.anaconda.org/carlkl/simple mingwpy
+```
+### Step 2: 
+Compile the files using the code below:
+```
+python compileModule.py build_ext --inplace --compiler=mingw32
+```
+ That's it, if you are lucky and no issues pop up, then enjoy, otherwise go to Option 2 below.
+ 
+## Option 2: Using Visual ++
 ## Prepare Visual C++ compiler
 You have to prepare it to compile `utilFunctions_C`.
 
